@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  
+  --animate-blob: blob 7s infinite;
+  --animate-bounce-slight: bounce-slight 2s infinite ease-in-out;
+  --animate-float-up-fade: float-up-fade 2s ease-out forwards;
+  --animate-fade-in-up: fade-in-up 0.5s ease-out forwards;
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes bounce-slight {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes float-up-fade {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  20% { transform: translate(-50%, -60%) scale(1.2); opacity: 1; }
+  80% { transform: translate(-50%, -80%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -100%) scale(0.8); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fill-bar {
+  0% { width: 0%; }
+  100% { width: var(--fill-to); }
+}
+
+@layer base {
+  body {
+    @apply bg-indigo-50 text-slate-800 antialiased font-sans overflow-x-hidden;
+  }
+}
+
+.glass-card {
+  @apply bg-white/90 backdrop-blur-md border border-white/40 shadow-xl;
+}
+
+.btn-primary {
+  @apply px-8 py-3 rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-black text-lg shadow-[0_8px_0_rgb(67,56,202)] hover:shadow-[0_4px_0_rgb(67,56,202)] hover:translate-y-1 active:shadow-none active:translate-y-2 transition-all;
+}
+
+.btn-secondary {
+  @apply px-8 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-lg shadow-[0_8px_0_rgb(190,18,60)] hover:shadow-[0_4px_0_rgb(190,18,60)] hover:translate-y-1 active:shadow-none active:translate-y-2 transition-all;
+}
+
+.btn-success {
+  @apply px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-emerald-600 text-white font-black text-lg shadow-[0_8px_0_rgb(4,120,87)] hover:shadow-[0_4px_0_rgb(4,120,87)] hover:translate-y-1 active:shadow-none active:translate-y-2 transition-all;
+}
