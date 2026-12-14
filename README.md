@@ -38,7 +38,7 @@ QuizParty! is a full-stack, real-time multiplayer quiz game platform built with 
   - Friend requests, online/offline presence tracking, and direct in-app room invitations.
 
 - **📊 Player Progression & Match History**
-  - XP, Level progression system, and achievement badges (*First Game*, *Veteran*, *First Win*, *Champion*, *Streak Master*, *Speed Demon*, *Flawless*, *High Roller*, *Survivor*).
+  - XP, Level progression system, and achievement badges (_First Game_, _Veteran_, _First Win_, _Champion_, _Streak Master_, _Speed Demon_, _Flawless_, _High Roller_, _Survivor_).
   - Match History recording placements, scores, and timestamps.
 
 - **🩺 Production Health Monitoring & Automated Test Suite**
@@ -51,12 +51,14 @@ QuizParty! is a full-stack, real-time multiplayer quiz game platform built with 
 ## 🛠️ Tech Stack
 
 ### **Frontend (`/client`)**
+
 - **Framework:** React 19 (Vite 8)
 - **Styling:** Tailwind CSS v4 (Custom Glassmorphism UI)
 - **State & Routing:** React Router v7, React Context (Toasts)
 - **WebSockets:** Socket.io-Client v4
 
 ### **Backend (`/server`)**
+
 - **Runtime:** Node.js (Express.js)
 - **Database:** MongoDB & Mongoose ORM
 - **WebSockets:** Socket.io v4 (JWT Socket Auth Middleware)
@@ -99,6 +101,7 @@ multiplayer-quiz/
 ## ⚙️ Environment Variables
 
 ### **1. Server Environment (`server/.env`)**
+
 Copy `server/.env.example` to `server/.env`:
 
 ```env
@@ -112,6 +115,7 @@ EMAIL_PASS=your_16_char_app_password
 ```
 
 ### **2. Client Environment (`client/.env`)**
+
 Copy `client/.env.example` to `client/.env`:
 
 ```env
@@ -123,6 +127,7 @@ VITE_API_BASE_URL=http://localhost:5005
 ## 🚀 Getting Started
 
 ### **Prerequisites**
+
 - **Node.js** (>= 20.19.0)
 - **MongoDB** (Local instance running on `27017` or MongoDB Atlas URI)
 
@@ -141,18 +146,22 @@ npm install
 ### **2. Start Development Servers**
 
 **Terminal 1 — Backend Server:**
+
 ```bash
 cd server
 npm start
 ```
-*Server will run at `http://localhost:5005`*
+
+_Server will run at `http://localhost:5005`_
 
 **Terminal 2 — Frontend Client:**
+
 ```bash
 cd client
 npm run dev
 ```
-*Client will run at `http://localhost:5173`*
+
+_Client will run at `http://localhost:5173`_
 
 ### **3. Run Automated Tests & Builds**
 
@@ -172,5 +181,6 @@ npm run build
 ## 📖 Module Documentation
 
 For detailed architecture, API routes, and component breakdown:
+
 - 🎨 **[Frontend Documentation](client/README.md)**
 - ⚙️ **[Backend Documentation](server/README.md)**
