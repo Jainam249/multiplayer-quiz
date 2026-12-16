@@ -2,6 +2,8 @@
 
 QuizParty! is a full-stack, real-time multiplayer quiz game platform built with **React 19**, **Node.js**, **Express**, **MongoDB**, and **Socket.io**. Players can host custom quiz lobbies, play against friends in real time, compete in high-stakes **Battle Royale** survival modes, chat live, gain XP/Level progression, track match history, add friends, and monitor system health.
 
+🌐 **Live Demo:** [https://multiplayer-quiz-pink.vercel.app/](https://multiplayer-quiz-pink.vercel.app/)
+
 ---
 
 ## ✨ Key Features
