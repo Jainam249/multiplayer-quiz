@@ -48,7 +48,11 @@ const ChatBox = ({ roomCode, user }) => {
           const isMe = msg.senderId ? (msg.senderId === user._id) : (msg.sender === user.name);
           return (
             <div key={idx} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-              <span className="text-[10px] font-bold tracking-wider text-gray-400 mb-1 mx-1 uppercase">{msg.sender} • {msg.timestamp}</span>
+              <span className="text-[10px] font-bold tracking-wider text-gray-400 mb-1 mx-1 uppercase">
+                {msg.sender} • {msg.timestamp && !Number.isNaN(Date.parse(msg.timestamp))
+                  ? new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                  : msg.timestamp}
+              </span>
               <div className={`px-4 py-2 rounded-2xl max-w-[85%] text-sm shadow-sm break-words ${
                 isMe 
                   ? 'bg-blue-600 text-white rounded-br-sm' 

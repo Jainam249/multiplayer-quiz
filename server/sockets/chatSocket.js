@@ -38,7 +38,7 @@ const registerChatHandlers = (io, socket) => {
       senderId: socket.userId.toString(),
       sender: user.name,
       text: sanitizedText,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      timestamp: new Date().toISOString()
     };
 
     // Broadcast authoritative message to all members in the room
