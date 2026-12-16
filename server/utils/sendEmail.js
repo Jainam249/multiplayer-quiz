@@ -43,6 +43,32 @@ const sendOTPEmail = async (email, name, otp) => {
       `,
     };
 
+    if (process.env.BREVO_API_KEY) {
+      const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          'accept': 'application/json',
+          'api-key': process.env.BREVO_API_KEY,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          sender: { name: 'QuizParty', email: process.env.EMAIL_USER },
+          to: [{ email, name }],
+          subject: mailOptions.subject,
+          htmlContent: mailOptions.html,
+        }),
+      });
+
+      if (!response.ok) {
+        const errBody = await response.text();
+        throw new Error(`Brevo API error (${response.status}): ${errBody}`);
+      }
+
+      const data = await response.json();
+      console.log('✅ Email sent via Brevo:', data.messageId);
+      return data;
+    }
+
     const info = await transporter.sendMail(mailOptions);
     console.log('✅ Email sent successfully:', info.messageId);
     return info;
