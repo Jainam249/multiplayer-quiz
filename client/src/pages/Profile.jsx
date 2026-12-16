@@ -156,6 +156,21 @@ const Profile = () => {
     );
   }
 
+  if (!profile) {
+    return (
+      <div className="min-h-[calc(100vh-64px)] flex items-center justify-center bg-gradient-to-br from-indigo-100 to-purple-100 p-4">
+        <div className="glass-card p-8 rounded-3xl max-w-md w-full text-center shadow-xl border-4 border-white">
+          <h2 className="text-2xl font-black text-slate-800 mb-2">Unable to load profile</h2>
+          <p className="text-slate-600 font-medium mb-6">{error || 'Please log in again to continue.'}</p>
+          <div className="flex gap-3 justify-center">
+            <button onClick={() => navigate('/lobby')} className="btn-secondary px-5 py-2.5">Back to Lobby</button>
+            <button onClick={() => { localStorage.removeItem('user'); navigate('/login'); }} className="btn-primary px-5 py-2.5">Log In</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const winRate = profile.gamesPlayed > 0 
     ? Math.round((profile.gamesWon / profile.gamesPlayed) * 100) 
     : 0;
